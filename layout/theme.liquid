@@ -192,7 +192,7 @@
         --popup-border-opacity: {{ settings.popup_border_opacity | divided_by: 100.0 }};
         --popup-corner-radius: {{ settings.popup_corner_radius }}px;
         --popup-shadow-opacity: {{ settings.popup_shadow_opacity | divided_by: 100.0 }};
-        --popup-shadow-horizontal-offset: {{ settings.popup_shadow_horizontal_offset }}px;
+        --popup-shadow-horizontal-offset: {{ popup_shadow_horizontal_offset }}px;
         --popup-shadow-vertical-offset: {{ settings.popup_shadow_vertical_offset }}px;
         --popup-shadow-blur-radius: {{ settings.popup_shadow_blur }}px;
 
@@ -405,5 +405,24 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var revs = document.querySelectorAll('.rv');
+        if ('IntersectionObserver' in window) {
+          var ro = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { 
+              if (e.isIntersecting) { 
+                e.target.classList.add('in'); 
+                ro.unobserve(e.target); 
+              } 
+            });
+          }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+          revs.forEach(function (el) { ro.observe(el); });
+        } else {
+          revs.forEach(function (el) { el.classList.add('in'); });
+        }
+      });
+    </script>
   </body>
 </html>
