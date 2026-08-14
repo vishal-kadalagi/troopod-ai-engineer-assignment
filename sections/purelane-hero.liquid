@@ -1,0 +1,199 @@
+{% schema %}
+{
+  "name": "Purelane Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean<br>That<br><span class=\"lime\">Lasts</span>"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+    {
+      "type": "text",
+      "id": "button_1_text",
+      "label": "Button 1 Text",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_text",
+      "label": "Button 2 Text",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Icon SVG"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Product Slide",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "products_classes",
+          "label": "Products Classes (space separated p-classes)",
+          "info": "e.g. 'p-kitchen' or 'p-laundry p-floor'"
+        },
+        {
+          "type": "text",
+          "id": "bundle_name",
+          "label": "Bundle Name (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare Price (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "save_text",
+          "label": "Save Text (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Hero"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="hero" data-scene="1">
+  <div class="hero-grid">
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="badges glass-2" aria-label="Product promises">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'badge' -%}
+            <div class="badge" {{ block.shopify_attributes }}>
+              <span class="bi">{{ block.settings.icon_svg }}</span>
+              <span>{{ block.settings.text }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="hero-copy">
+      <h1 class="d1 rv in">{{ section.settings.heading }}</h1>
+      <div class="rule rv rv-d1">
+        <i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+        <i></i>
+      </div>
+      <p class="lede rv rv-d2">{{ section.settings.subheading }}</p>
+      
+      <div class="hero-cta rv rv-d3">
+        {%- if section.settings.button_1_text != blank -%}
+          <a class="btn btn-primary" href="{{ section.settings.button_1_link | default: '#' }}">
+            {{ section.settings.button_1_text }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_2_text != blank -%}
+          <a class="btn btn-ghost" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_text }}</a>
+        {%- endif -%}
+      </div>
+
+      <div class="badgestrip rv rv-d4">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'badge' -%}
+            <div class="glass-2">
+              {{ block.settings.icon_svg }}
+              {{ block.settings.text | replace: '<br>', ' ' }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    
+    <div class="hero-prod rv rv-d5" id="heroProd" aria-hidden="true">
+      <div class="hstage" id="hstage">
+        {%- assign slide_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'slide' -%}
+            {%- assign slide_index = slide_index | plus: 1 -%}
+            {%- assign classes = block.settings.products_classes | split: ' ' -%}
+            <div class="hslide hs{{ classes.size }}{% if slide_index == 1 %} on{% endif %}" {{ block.shopify_attributes }}>
+              {%- for cls in classes -%}
+                {%- assign loop_char = 'a' -%}
+                {%- if forloop.index == 2 -%}{%- assign loop_char = 'b' -%}{%- endif -%}
+                {%- if forloop.index == 3 -%}{%- assign loop_char = 'c' -%}{%- endif -%}
+                <span class="hp {{ loop_char }} d{{ forloop.index }} pimg {{ cls }}"></span>
+              {%- endfor -%}
+              
+              {%- if block.settings.bundle_name != blank -%}
+                <div class="ptag glass">
+                  <span class="lbl">{{ block.settings.bundle_name }}</span>
+                  <div class="val">
+                    <strong>{{ block.settings.price }}</strong>
+                    {%- if block.settings.compare_price != blank -%}<s>{{ block.settings.compare_price }}</s>{%- endif -%}
+                  </div>
+                  {%- if block.settings.save_text != blank -%}
+                    <span class="cut">{{ block.settings.save_text }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      
+      {%- assign slide_count = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'slide' -%}
+          {%- assign slide_count = slide_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if slide_count > 1 -%}
+        <div class="hdots" id="hdots">
+          {%- for i in (1..slide_count) -%}
+            <button {% if forloop.index == 1 %}class="on"{% endif %} aria-label="Slide {{ i }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>

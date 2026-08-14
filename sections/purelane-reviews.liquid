@@ -1,0 +1,157 @@
+{% schema %}
+{
+  "name": "Purelane Reviews",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Rating Score",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating Text",
+      "default": "from 8,000+ reviews"
+    },
+    {
+      "type": "text",
+      "id": "loved_by_text",
+      "label": "Loved by Text",
+      "default": "Loved by <b>12 lakh+</b> homes"
+    },
+    {
+      "type": "range",
+      "id": "stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Stars",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Stars",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name"
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product Name/Context"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Reviews"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="sec revband" id="voices" data-scene="2">
+  <div class="wrap">
+    <div class="revhead rv">
+      <div class="agg">
+        <b>{{ section.settings.rating_score }}</b> {{ section.settings.rating_text }}
+      </div>
+      <div class="st">
+        {%- for i in (1..section.settings.stars) -%}★{%- endfor -%}
+      </div>
+      <div class="agg">
+        {{ section.settings.loved_by_text }}
+      </div>
+    </div>
+    
+    <div class="revrail rv rv-d1" tabindex="0" aria-label="Customer reviews">
+      <div class="revtrack">
+        {%- for block in section.blocks -%}
+          <article class="glass rcard" {{ block.shopify_attributes }}>
+            <div class="st">
+              {%- for i in (1..block.settings.stars) -%}★{%- endfor -%}
+            </div>
+            <h5>{{ block.settings.title }}</h5>
+            <p>{{ block.settings.text }}</p>
+            <div class="who">
+              <b>{{ block.settings.author }}</b>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+              &middot; {{ block.settings.product_name }}
+            </div>
+          </article>
+        {%- else -%}
+          {%- for i in (1..5) -%}
+            <article class="glass rcard">
+              <div class="st">★★★★★</div>
+              <h5>Sample Review</h5>
+              <p>Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.</p>
+              <div class="who">
+                <b>Verified Buyer</b>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+                &middot; Sample Product
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endfor -%}
+        
+        {%- comment -%} Duplicate for seamless marquee effect if blocks exist {%- endcomment -%}
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <article class="glass rcard" aria-hidden="true">
+              <div class="st">
+                {%- for i in (1..block.settings.stars) -%}★{%- endfor -%}
+              </div>
+              <h5>{{ block.settings.title }}</h5>
+              <p>{{ block.settings.text }}</p>
+              <div class="who">
+                <b>{{ block.settings.author }}</b>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+                &middot; {{ block.settings.product_name }}
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..5) -%}
+            <article class="glass rcard" aria-hidden="true">
+              <div class="st">★★★★★</div>
+              <h5>Sample Review</h5>
+              <p>Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.</p>
+              <div class="who">
+                <b>Verified Buyer</b>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+                &middot; Sample Product
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
